@@ -1,0 +1,11 @@
+CREATE DATABASE IF NOT EXISTS simple_crud_db;
+USE simple_crud_db;
+
+CREATE TABLE IF NOT EXISTS users (
+  id INT AUTO_INCREMENT PRIMARY KEY,
+  name VARCHAR(255) NOT NULL,
+  email VARCHAR(255) NOT NULL UNIQUE,
+  age INT NOT NULL,
+  CHECK (LENGTH(name) >= 3),
+  CHECK (age >= 1 AND age <= 120)
+);
